@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Accessibility Issue Categories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-card: rgba(15, 23, 42, 0.74);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --warning: #fbbf24;
+      --success: #34d399;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.18), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 56px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .header {
+      margin-bottom: 26px;
+    }
+
+    .header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 600px;
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .cat-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+    }
+
+    .cat-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .cat-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+    }
+
+    .report-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--accent-teal);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .report-link:hover {
+      background: rgba(45, 212, 191, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="dashboard.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="pill-link">← Dashboard</a>
+        <a href="feedback.html" class="pill-link">+ Submit Feedback</a>
+      </div>
+    </header>
+
+    <section class="header">
+      <h1>Accessibility Issue Categories</h1>
+      <p>Choose a category to report a barrier, verify street conditions, or explore common accessibility checkpoints in your neighbourhood.</p>
+    </section>
+
+    <section class="grid" id="categoryGrid"></section>
+  </div>
+
+  <script>
+    const FEEDBACK_KEY = 'accessly_feedback_items';
+    const categories = [
+      {
+        name: 'Kerb Ramps',
+        icon: '♿',
+        desc: 'Evaluate step-free transitions, slope steepness, drainage lips, and turning space at street corners.',
+        tags: ['Cracked lip', 'Missing ramp', 'Steep slope']
+      },
+      {
+        name: 'Crossings',
+        icon: '🚦',
+        desc: 'Check pedestrian signal timing, audible cues, visual countdowns, and refuge island clearance.',
+        tags: ['Audible cue', 'Short timer', 'High-contrast paint']
+      },
+      {
+        name: 'Pathways',
+        icon: '🛣️',
+        desc: 'Review pavement width, uneven tiles, tree roots, temporary obstructions, and resting benches.',
+        tags: ['Uneven surface', 'Narrow width', 'Blocked path']
+      },
+      {
+        name: 'Entrances',
+        icon: '🚪',
+        desc: 'Assess step-free building entries, automatic door buttons, threshold height, and handrails.',
+        tags: ['Step entry', 'Heavy door', 'Handrail']
+      },
+      {
+        name: 'Tactile Paving',
+        icon: '⠿',
+        desc: 'Confirm warning blisters and directional strips are intact, aligned, and high-contrast.',
+        tags: ['Worn strips', 'Misaligned', 'Low contrast']
+      },
+      {
+        name: 'Parking',
+        icon: '🅿️',
+        desc: 'Monitor accessible bay availability, drop-off zone clearance, signage, and aisle width.',
+        tags: ['Blocked bay', 'Missing sign', 'Narrow aisle']
+      },
+      {
+        name: 'Lighting',
+        icon: '💡',
+        desc: 'Report poorly lit walkways, dim crossings, glare hazards, or dark transit waiting areas.',
+        tags: ['Outage', 'Dim corner', 'Glare']
+      },
+      {
+        name: 'Public Transit',
+        icon: '🚌',
+        desc: 'Track bus stop boarding height, shelter seating, route displays, and elevator reliability.',
+        tags: ['Lift outage', 'No shelter', 'Gap height']
+      },
+      {
+        name: 'Restrooms',
+        icon: '🚻',
+        desc: 'Note accessible stall turning radius, grab bar placement, door locks, and sink clearance.',
+        tags: ['Grab bars', 'Door width', 'Out of order']
+      }
+    ];
+
+    function getCounts() {
+      try {
+        const items = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+        return items.reduce((acc, item) => {
+          acc[item.category] = (acc[item.category] || 0) + 1;
+          return acc;
+        }, {});
+      } catch {
+        return {};
+      }
+    }
+
+    const counts = getCounts();
+    document.getElementById('categoryGrid').innerHTML = categories.map((cat) => `
+      <article class="cat-card">
+        <div>
+          <div class="cat-top">
+            <div class="cat-icon" aria-hidden="true">${cat.icon}</div>
+            <span class="count-pill">${counts[cat.name] || 0} reports</span>
+          </div>
+          <h2>${cat.name}</h2>
+          <p>${cat.desc}</p>
+          <div class="examples">
+            ${cat.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        <a class="report-link" href="feedback.html?category=${encodeURIComponent(cat.name)}">Report ${cat.name} →</a>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>
