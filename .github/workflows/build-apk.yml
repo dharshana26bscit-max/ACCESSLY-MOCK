@@ -32,7 +32,7 @@ jobs:
       - name: Build web app
         run: |
             mkdir www
-            cp index.html app.js style.css www/
+            cp *.html *.css *.js www/ || true
 
       - name: Add and sync Capacitor Android platform
         run: |
