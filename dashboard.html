@@ -585,12 +585,27 @@
       <!-- Feedback Feed -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Neighbourhood Feedback</h2>
+          <h2 class="panel-title">Neighbourhood Feedback <span id="resultsCount" style="font-size:12.5px;color:var(--text-secondary);font-weight:500;margin-left:6px;"></span></h2>
           <div class="filter-row" id="filterRow">
             <button class="filter-pill active" data-filter="All" type="button">All</button>
             <button class="filter-pill" data-filter="Kerb Ramps" type="button">Kerb Ramps</button>
             <button class="filter-pill" data-filter="Crossings" type="button">Crossings</button>
             <button class="filter-pill" data-filter="Pathways" type="button">Pathways</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="statusFilter" aria-label="Filter by status" style="padding:6px 10px;border-radius:10px;border:1px solid var(--border-subtle);background:rgba(15,23,42,0.85);color:var(--text-primary);font-family:inherit;font-size:12.5px;">
+              <option value="All">All statuses</option>
+              <option value="accessible">Accessible</option>
+              <option value="attention">Needs Attention</option>
+              <option value="reported">Reported</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort feedback" style="padding:6px 10px;border-radius:10px;border:1px solid var(--border-subtle);background:rgba(15,23,42,0.85);color:var(--text-primary);font-family:inherit;font-size:12.5px;">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="title-asc">Sort: Title (A–Z)</option>
+              <option value="status">Sort: Status</option>
+            </select>
+            <button id="clearFiltersBtn" type="button" style="padding:6px 10px;border-radius:10px;border:1px solid var(--border-subtle);background:transparent;color:var(--accent-teal);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;">Clear</button>
           </div>
         </div>
         <div class="feedback-list" id="feedbackList"></div>
@@ -698,14 +713,32 @@
       reported: 'Reported'
     };
 
+    const statusFilter = document.getElementById('statusFilter');
+    const sortSelect = document.getElementById('sortSelect');
+    const resultsCount = document.getElementById('resultsCount');
+
     function renderItems() {
       const items = getItems();
       const query = searchInput.value.trim().toLowerCase();
-      const filtered = items.filter((item) => {
+      const statusVal = statusFilter.value;
+      const sortVal = sortSelect.value;
+
+      let filtered = items.filter((item) => {
         const matchesFilter = activeFilter === 'All' || item.category === activeFilter;
-        const matchesQuery = !query || item.title.toLowerCase().includes(query) || item.note.toLowerCase().includes(query);
-        return matchesFilter && matchesQuery;
+        const matchesStatus = statusVal === 'All' || item.status === statusVal;
+        const matchesQuery = !query || item.title.toLowerCase().includes(query) || item.note.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+        return matchesFilter && matchesStatus && matchesQuery;
       });
+
+      if (sortVal === 'oldest') {
+        filtered = [...filtered].reverse();
+      } else if (sortVal === 'title-asc') {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortVal === 'status') {
+        filtered = [...filtered].sort((a, b) => a.status.localeCompare(b.status));
+      }
+
+      resultsCount.textContent = `(${filtered.length} of ${items.length})`;
 
       feedbackList.innerHTML = filtered.map((item) => `
         <article class="feedback-item">
@@ -717,10 +750,21 @@
           </div>
           <span class="status-badge ${item.status}">${statusLabels[item.status] || item.status}</span>
         </article>
-      `).join('') || '<p style="color:#94a3b8;font-size:13.5px;">No feedback items match your filter.</p>';
+      `).join('') || '<p style="color:#94a3b8;font-size:13.5px;">No feedback items match your search or filters.</p>';
 
       document.getElementById('kpiCheckins').textContent = String(10 + items.length);
     }
+
+    statusFilter.addEventListener('change', renderItems);
+    sortSelect.addEventListener('change', renderItems);
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      statusFilter.value = 'All';
+      sortSelect.value = 'newest';
+      activeFilter = 'All';
+      document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p.dataset.filter === 'All'));
+      renderItems();
+    });
 
     document.getElementById('filterRow').addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-pill');
