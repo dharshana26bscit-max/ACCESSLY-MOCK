@@ -218,9 +218,9 @@
           role: 'admin',
           authenticatedAt: new Date().toISOString()
         }));
-        showMsg('success', 'Admin verified! Redirecting to dashboard…');
+        showMsg('success', 'Admin verified! Redirecting to admin dashboard…');
         setTimeout(() => {
-          window.location.href = 'dashboard.html?role=admin';
+          window.location.href = 'admin-dashboard.html';
         }, 750);
       } else {
         attempts++;

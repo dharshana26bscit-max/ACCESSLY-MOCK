@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Admin User Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #050812;
+      --bg-card: rgba(15, 23, 42, 0.8);
+      --accent-teal: #2dd4bf;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(45, 212, 191, 0.12), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 56px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 820px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .kpi-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-card span { font-size: 12.5px; color: var(--text-secondary); display: block; margin-bottom: 8px; }
+    .kpi-card strong { font-size: 26px; font-weight: 800; }
+
+    .panel {
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    input, select {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(2, 6, 23, 0.72);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .btn-primary {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(95deg, var(--accent-indigo), var(--accent-teal));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    th { color: var(--text-secondary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-pill.active { background: rgba(52, 211, 153, 0.14); color: var(--success); }
+    .status-pill.suspended { background: rgba(248, 113, 113, 0.14); color: var(--danger); }
+
+    .action-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .action-btn.danger { color: var(--danger); border-color: rgba(248, 113, 113, 0.3); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+      border-radius: 20px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal label { display: block; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 5px; font-weight: 600; }
+    .modal input, .modal select { width: 100%; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand">
+        <span>Accessly</span>
+        <span class="badge">Admin</span>
+      </div>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="pill-link">User Dashboard</a>
+        <a href="admin-login.html" class="pill-link" id="logoutAdmin">Sign Out</a>
+      </div>
+    </header>
+
+    <h1>User Management</h1>
+    <p class="subtitle">Review accounts, assign roles, and suspend or remove users across Accessly.</p>
+
+    <section class="kpi-grid">
+      <div class="kpi-card"><span>Total Users</span><strong id="kpiTotal">0</strong></div>
+      <div class="kpi-card"><span>Active Accounts</span><strong id="kpiActive" style="color:var(--success);">0</strong></div>
+      <div class="kpi-card"><span>Suspended</span><strong id="kpiSuspended" style="color:var(--danger);">0</strong></div>
+      <div class="kpi-card"><span>Admins &amp; Mods</span><strong id="kpiStaff" style="color:var(--accent-teal);">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="controls">
+          <input type="search" id="searchInput" placeholder="Search name or email…" />
+          <select id="roleFilter">
+            <option value="All">All roles</option>
+            <option value="User">User</option>
+            <option value="Moderator">Moderator</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option value="active">Active</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="openAddBtn" type="button">+ Add User</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Reports</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="addModal">
+    <div class="modal">
+      <h2 style="font-size:19px;">Add New User</h2>
+      <form id="addUserForm">
+        <label for="newName">Full Name</label>
+        <input id="newName" type="text" required placeholder="Jamie Patel" />
+        <label for="newEmail">Email</label>
+        <input id="newEmail" type="email" required placeholder="jamie@accessly.org" />
+        <label for="newRole">Role</label>
+        <select id="newRole">
+          <option value="User">User</option>
+          <option value="Moderator">Moderator</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <div class="modal-actions">
+          <button class="pill-link" id="cancelAdd" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'accessly_admin_users';
+    const seedUsers = [
+      { id: 1, name: 'Maya Lin', email: 'maya@example.com', role: 'Moderator', status: 'active', reports: 18 },
+      { id: 2, name: 'Jordan K.', email: 'jordan@example.com', role: 'User', status: 'active', reports: 9 },
+      { id: 3, name: 'Elena R.', email: 'elena@accessly.org', role: 'Admin', status: 'active', reports: 24 },
+      { id: 4, name: 'Marcus T.', email: 'marcus@example.com', role: 'User', status: 'suspended', reports: 2 }
+    ];
+
+    let users = (() => {
+      try { return JSON.parse(localStorage.getItem(KEY) || 'null') || seedUsers; }
+      catch { return seedUsers; }
+    })();
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(users)); }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rf = document.getElementById('roleFilter').value;
+      const sf = document.getElementById('statusFilter').value;
+
+      const filtered = users.filter((u) => {
+        const matchQ = !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
+        const matchR = rf === 'All' || u.role === rf;
+        const matchS = sf === 'All' || u.status === sf;
+        return matchQ && matchR && matchS;
+      });
+
+      document.getElementById('kpiTotal').textContent = users.length;
+      document.getElementById('kpiActive').textContent = users.filter((u) => u.status === 'active').length;
+      document.getElementById('kpiSuspended').textContent = users.filter((u) => u.status === 'suspended').length;
+      document.getElementById('kpiStaff').textContent = users.filter((u) => u.role === 'Admin' || u.role === 'Moderator').length;
+
+      document.getElementById('userRows').innerHTML = filtered.map((u) => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td style="color:var(--text-secondary);">${u.email}</td>
+          <td>
+            <select data-role="${u.id}" aria-label="Role for ${u.name}">
+              <option value="User" ${u.role === 'User' ? 'selected' : ''}>User</option>
+              <option value="Moderator" ${u.role === 'Moderator' ? 'selected' : ''}>Moderator</option>
+              <option value="Admin" ${u.role === 'Admin' ? 'selected' : ''}>Admin</option>
+            </select>
+          </td>
+          <td><span class="status-pill ${u.status}">${u.status}</span></td>
+          <td>${u.reports}</td>
+          <td>
+            <button class="action-btn" data-toggle="${u.id}" type="button">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
+            <button class="action-btn danger" data-del="${u.id}" type="button">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('userRows').addEventListener('change', (e) => {
+      const id = e.target.dataset.role;
+      if (!id) return;
+      const u = users.find((x) => String(x.id) === id);
+      if (u) { u.role = e.target.value; save(); render(); }
+    });
+
+    document.getElementById('userRows').addEventListener('click', (e) => {
+      const tid = e.target.dataset.toggle;
+      const did = e.target.dataset.del;
+      if (tid) {
+        const u = users.find((x) => String(x.id) === tid);
+        if (u) { u.status = u.status === 'active' ? 'suspended' : 'active'; save(); render(); }
+      }
+      if (did) {
+        users = users.filter((x) => String(x.id) !== did);
+        save();
+        render();
+      }
+    });
+
+    ['searchInput', 'roleFilter', 'statusFilter'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    const modal = document.getElementById('addModal');
+    document.getElementById('openAddBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('cancelAdd').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('addUserForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      users.unshift({
+        id: Date.now(),
+        name: document.getElementById('newName').value.trim(),
+        email: document.getElementById('newEmail').value.trim(),
+        role: document.getElementById('newRole').value,
+        status: 'active',
+        reports: 0
+      });
+      save();
+      e.target.reset();
+      modal.classList.remove('open');
+      render();
+    });
+
+    document.getElementById('logoutAdmin').addEventListener('click', () => {
+      localStorage.removeItem('accessly_admin_session');
+    });
+
+    render();
+  </script>
+</body>
+</html>
