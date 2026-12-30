@@ -1,0 +1,70 @@
+/* Accessly Global Responsive & Accessibility Polish */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Clear keyboard focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+/* Comfortable touch targets on mobile */
+@media (max-width: 640px) {
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .pill-link,
+  .filter-pill,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  .search-input,
+  input[type="search"] {
+    width: 100% !important;
+  }
+}
+
+/* Mobile bottom navigation bar (shown only below desktop breakpoint) */
+.mobile-bottom-nav {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(11, 18, 34, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+}
+
+.mobile-bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.mobile-bottom-nav a.active,
+.mobile-bottom-nav a:hover {
+  color: #2dd4bf;
+}
+
+@media (min-width: 900px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
