@@ -707,7 +707,7 @@
             <input type="checkbox" id="rememberMe" checked />
             <span>Remember me</span>
           </label>
-          <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+          <a href="forgot-password.html" class="forgot-link" id="forgotLink">Forgot password?</a>
         </div>
 
         <button class="submit-btn" id="submitBtn" type="submit">
@@ -857,11 +857,6 @@
 
     document.getElementById('guestBtn').addEventListener('click', () => {
       showStatus('Continuing as Guest — ready for the next screen!');
-    });
-
-    document.getElementById('forgotLink').addEventListener('click', (e) => {
-      e.preventDefault();
-      showStatus('Password reset link would be sent to your email.');
     });
   </script>
 </body>
