@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Push Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.18), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 56px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .subtitle { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .grid { grid-template-columns: 1fr 1.15fr; }
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .card h2 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+
+    .status-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .perm-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warning);
+    }
+
+    .perm-badge.granted {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .btn-primary {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(95deg, var(--accent-teal), var(--accent-sky));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13.5px;
+      color: #cbd5e1;
+      gap: 10px;
+    }
+
+    .pref-row:last-child { border-bottom: none; }
+    .pref-row input { accent-color: var(--accent-teal); width: 16px; height: 16px; cursor: pointer; }
+
+    .notif-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 10px;
+    }
+
+    .notif-item.unread {
+      border-color: rgba(45, 212, 191, 0.4);
+      background: rgba(45, 212, 191, 0.06);
+    }
+
+    .notif-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .notif-body { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+    .notif-time { font-size: 11.5px; color: rgba(148, 163, 184, 0.7); }
+
+    /* In-app toast fallback */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 340px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #0f172a;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 50;
+    }
+
+    .toast.visible { display: block; }
+    .toast strong { display: block; font-size: 13.5px; color: var(--accent-teal); margin-bottom: 3px; }
+    .toast span { font-size: 12.5px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="dashboard.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+      <a href="dashboard.html" class="pill-link">← Dashboard</a>
+    </header>
+
+    <h1>Push Notifications</h1>
+    <p class="subtitle">Manage real-time browser alerts for report updates, nearby issues, and community replies.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Notification Settings</h2>
+        <div class="status-box">
+          <span>Browser permission</span>
+          <span class="perm-badge" id="permBadge">Default</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="enableBtn" type="button">Enable Push Alerts</button>
+          <button class="pill-link" id="testBtn" type="button">Send Test Alert</button>
+        </div>
+
+        <label class="pref-row"><span>Report status changes</span><input type="checkbox" id="prefStatus" checked /></label>
+        <label class="pref-row"><span>Nearby accessibility alerts</span><input type="checkbox" id="prefNearby" checked /></label>
+        <label class="pref-row"><span>Community replies &amp; upvotes</span><input type="checkbox" id="prefCommunity" checked /></label>
+        <label class="pref-row"><span>Official announcements</span><input type="checkbox" id="prefAnnounce" checked /></label>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 style="margin:0;">Recent Alerts</h2>
+          <button class="pill-link" id="markReadBtn" type="button" style="font-size:12px;">Mark all read</button>
+        </div>
+        <div id="notifList"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Accessly Alert</strong>
+    <span id="toastBody">Test notification delivered.</span>
+  </div>
+
+  <script>
+    const NOTIF_KEY = 'accessly_notifications';
+    const PREFS_KEY = 'accessly_notif_prefs';
+
+    const seed = [
+      { title: 'Report Updated: Elm St Kerb Drop', body: 'Status changed from Under Review to In Progress.', time: '12m ago', unread: true },
+      { title: 'New Reply on Your Discussion', body: 'Elena R. replied to your Maple Ave signal post.', time: '1h ago', unread: true },
+      { title: 'New Ramp Completed Nearby', body: 'Central Park North Entrance is now marked Accessible.', time: '1d ago', unread: false }
+    ];
+
+    function getNotifs() {
+      try { return JSON.parse(localStorage.getItem(NOTIF_KEY) || 'null') || seed; }
+      catch { return seed; }
+    }
+
+    let notifs = getNotifs();
+
+    function updatePermBadge() {
+      const badge = document.getElementById('permBadge');
+      if (!('Notification' in window)) {
+        badge.textContent = 'In-App Only';
+        return;
+      }
+      const p = Notification.permission;
+      badge.textContent = p.charAt(0).toUpperCase() + p.slice(1);
+      badge.classList.toggle('granted', p === 'granted');
+    }
+
+    function showToast(title, body) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
+      const t = document.getElementById('toast');
+      t.classList.add('visible');
+      setTimeout(() => t.classList.remove('visible'), 3600);
+    }
+
+    function renderNotifs() {
+      document.getElementById('notifList').innerHTML = notifs.map((n) => `
+        <article class="notif-item ${n.unread ? 'unread' : ''}">
+          <div class="notif-title">${n.title}</div>
+          <div class="notif-body">${n.body}</div>
+          <div class="notif-time">${n.time}</div>
+        </article>
+      `).join('');
+    }
+
+    function sendAlert(title, body) {
+      notifs.unshift({ title, body, time: 'Just now', unread: true });
+      localStorage.setItem(NOTIF_KEY, JSON.stringify(notifs));
+      renderNotifs();
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body });
+      }
+      showToast(title, body);
+    }
+
+    document.getElementById('enableBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) {
+        showToast('In-App Alerts Active', 'Your browser does not support native push notifications.');
+        return;
+      }
+      const res = await Notification.requestPermission();
+      updatePermBadge();
+      if (res === 'granted') {
+        sendAlert('Accessly Push Enabled', 'You will now receive live accessibility updates.');
+      } else {
+        showToast('Permission ' + res, 'In-app toast alerts remain active.');
+      }
+    });
+
+    document.getElementById('testBtn').addEventListener('click', () => {
+      sendAlert('Live Test Notification', 'A kerb ramp check-in near Riverwalk was just verified!');
+    });
+
+    document.getElementById('markReadBtn').addEventListener('click', () => {
+      notifs = notifs.map((n) => ({ ...n, unread: false }));
+      localStorage.setItem(NOTIF_KEY, JSON.stringify(notifs));
+      renderNotifs();
+    });
+
+    const prefIds = ['prefStatus', 'prefNearby', 'prefCommunity', 'prefAnnounce'];
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      prefIds.forEach((id) => { if (typeof saved[id] === 'boolean') document.getElementById(id).checked = saved[id]; });
+    } catch {}
+    prefIds.forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => {
+        const obj = {};
+        prefIds.forEach((k) => { obj[k] = document.getElementById(k).checked; });
+        localStorage.setItem(PREFS_KEY, JSON.stringify(obj));
+      });
+    });
+
+    updatePermBadge();
+    renderNotifs();
+  </script>
+</body>
+</html>
