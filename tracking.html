@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Live Feedback Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.18), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 56px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: var(--text-secondary); }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: var(--accent-teal);
+    }
+
+    .btn-primary {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(95deg, var(--accent-teal), var(--accent-sky));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .track-list { display: grid; gap: 16px; }
+
+    .track-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .track-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .track-top h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .track-meta { font-size: 12.5px; color: var(--text-secondary); }
+
+    .stage-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-sky);
+    }
+
+    .stage-pill.resolved {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease;
+    }
+
+    .step.done .step-bar { background: var(--success); }
+    .step.current .step-bar { background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky)); }
+
+    .step-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .step.done .step-label,
+    .step.current .step-label { color: var(--text-primary); }
+
+    .track-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .advance-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.1);
+      color: var(--accent-teal);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .advance-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="dashboard.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="pill-link">← Dashboard</a>
+        <a href="feedback.html" class="pill-link">+ New Report</a>
+      </div>
+    </header>
+
+    <section class="header-row">
+      <div>
+        <h1>Feedback Tracking</h1>
+        <p class="subtitle">Monitor live progress from initial report through resolution.</p>
+      </div>
+      <div class="live-badge" id="liveBadge">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live Updates Active
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filterBar">
+        <button class="filter-pill active" data-stage="All" type="button">All</button>
+        <button class="filter-pill" data-stage="0" type="button">Submitted</button>
+        <button class="filter-pill" data-stage="1" type="button">Under Review</button>
+        <button class="filter-pill" data-stage="2" type="button">In Progress</button>
+        <button class="filter-pill" data-stage="3" type="button">Resolved</button>
+      </div>
+      <button class="btn-primary" id="simulateBtn" type="button">Simulate Next Update</button>
+    </div>
+
+    <section class="track-list" id="trackList"></section>
+  </div>
+
+  <script>
+    const FEEDBACK_KEY = 'accessly_feedback_items';
+    const STAGES = ['Submitted', 'Under Review', 'In Progress', 'Resolved'];
+
+    const seedItems = [
+      { title: 'Elm St Corner Kerb Drop', category: 'Kerb Ramps', note: 'Cracked asphalt lip at kerb transition.', time: '2d ago', trackStage: 2 },
+      { title: 'Maple Ave Pedestrian Signal', category: 'Crossings', note: 'Audible signal volume low at peak hours.', time: '5h ago', trackStage: 1 },
+      { title: 'Central Park North Entrance', category: 'Kerb Ramps', note: 'Step-free ramp verified by community.', time: '1d ago', trackStage: 3 },
+      { title: 'Riverwalk Footpath (West)', category: 'Pathways', note: 'Clear 1.8m surface width confirmed.', time: '3h ago', trackStage: 0 }
+    ];
+
+    function getItems() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || 'null');
+        if (stored && stored.length) {
+          return stored.map((item, i) => ({
+            ...item,
+            trackStage: typeof item.trackStage === 'number' ? item.trackStage : (i % 3)
+          }));
+        }
+      } catch {
+        // Use defaults
+      }
+      return seedItems;
+    }
+
+    function saveItems(items) {
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(items));
+    }
+
+    let items = getItems();
+    let activeFilter = 'All';
+
+    function render() {
+      const list = document.getElementById('trackList');
+      const filtered = items.filter((item) => activeFilter === 'All' || String(item.trackStage) === activeFilter);
+
+      list.innerHTML = filtered.map((item) => {
+        const idx = items.indexOf(item);
+        const stageName = STAGES[item.trackStage] || 'Submitted';
+        const isResolved = item.trackStage === 3;
+        return `
+          <article class="track-card">
+            <div class="track-top">
+              <div>
+                <h2>${item.title}</h2>
+                <div class="track-meta">${item.category} &bull; Reported ${item.time} &bull; ${item.note}</div>
+              </div>
+              <span class="stage-pill ${isResolved ? 'resolved' : ''}">${stageName}</span>
+            </div>
+
+            <div class="timeline" aria-label="Status timeline">
+              ${STAGES.map((label, sIdx) => {
+                const cls = sIdx < item.trackStage ? 'done' : sIdx === item.trackStage ? 'current' : '';
+                return `
+                  <div class="step ${cls}">
+                    <div class="step-bar"></div>
+                    <span class="step-label">${label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="track-footer">
+              <span>Last updated: ${item.lastUpdated || 'Just now'}</span>
+              <button class="advance-btn" data-idx="${idx}" type="button" ${isResolved ? 'disabled' : ''}>
+                ${isResolved ? 'Completed ✓' : 'Advance Status →'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('') || '<p style="color:#94a3b8;">No reports match this status.</p>';
+    }
+
+    function advanceItem(idx) {
+      if (!items[idx] || items[idx].trackStage >= 3) return;
+      items[idx].trackStage += 1;
+      items[idx].lastUpdated = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      saveItems(items);
+      render();
+    }
+
+    document.getElementById('trackList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.advance-btn');
+      if (!btn || btn.disabled) return;
+      advanceItem(Number(btn.dataset.idx));
+    });
+
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.stage;
+      render();
+    });
+
+    document.getElementById('simulateBtn').addEventListener('click', () => {
+      const openIdx = items.findIndex((item) => item.trackStage < 3);
+      if (openIdx !== -1) advanceItem(openIdx);
+    });
+
+    render();
+  </script>
+</body>
+</html>
