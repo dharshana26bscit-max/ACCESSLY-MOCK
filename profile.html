@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — User Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-card: rgba(15, 23, 42, 0.74);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.18), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .layout { grid-template-columns: 320px 1fr; }
+    }
+
+    .card {
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+    }
+
+    /* Profile Summary Card */
+    .profile-hero {
+      text-align: center;
+    }
+
+    .avatar-lg {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: #06101c;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-indigo));
+      box-shadow: 0 12px 30px rgba(45, 212, 191, 0.25);
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .profile-email {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .profile-bio {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.active { border-color: #fff; transform: scale(1.1); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mini-stat {
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 20px;
+      color: var(--accent-teal);
+    }
+
+    .mini-stat span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Edit Profile Form */
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card .sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(2, 6, 23, 0.58);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(45, 212, 191, 0.6);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+    }
+
+    .prefs {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .pref-row input[type="checkbox"] {
+      accent-color: var(--accent-teal);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(95deg, var(--accent-teal), var(--accent-sky));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(45, 212, 191, 0.24);
+    }
+
+    .toast {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toast.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="dashboard.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="pill-btn">← Dashboard</a>
+        <button class="pill-btn" id="logoutBtn" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Profile Summary Card -->
+      <aside class="card profile-hero">
+        <div class="avatar-lg" id="avatarLg">G</div>
+        <div class="profile-name" id="displayName">Guest Explorer</div>
+        <div class="profile-email" id="displayEmail">guest@accessly.local</div>
+        <p class="profile-bio" id="displayBio">Mapping kerb ramps, crossings, and step-free pathways in my neighbourhood.</p>
+
+        <div class="swatches" aria-label="Avatar color theme">
+          <button class="swatch active" type="button" data-grad="linear-gradient(135deg, #2dd4bf, #6366f1)" style="background: linear-gradient(135deg, #2dd4bf, #6366f1);" aria-label="Teal to indigo"></button>
+          <button class="swatch" type="button" data-grad="linear-gradient(135deg, #38bdf8, #818cf8)" style="background: linear-gradient(135deg, #38bdf8, #818cf8);" aria-label="Sky to indigo"></button>
+          <button class="swatch" type="button" data-grad="linear-gradient(135deg, #34d399, #2dd4bf)" style="background: linear-gradient(135deg, #34d399, #2dd4bf);" aria-label="Emerald to teal"></button>
+          <button class="swatch" type="button" data-grad="linear-gradient(135deg, #f472b6, #818cf8)" style="background: linear-gradient(135deg, #f472b6, #818cf8);" aria-label="Pink to indigo"></button>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong>14</strong>
+            <span>Check-ins</span>
+          </div>
+          <div class="mini-stat">
+            <strong>84%</strong>
+            <span>Local Score</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Edit Profile Form -->
+      <section class="card">
+        <h2>Edit Profile</h2>
+        <p class="sub">Update your personal details and accessibility preferences.</p>
+
+        <form id="profileForm">
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" placeholder="Alex Rivera" required />
+            </div>
+            <div>
+              <label for="email">Email address</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="phone">Phone number</label>
+              <input id="phone" type="tel" placeholder="+1 (555) 234-5678" />
+            </div>
+            <div>
+              <label for="area">Neighbourhood</label>
+              <input id="area" type="text" placeholder="Downtown / Riverwalk" />
+            </div>
+            <div class="full-width">
+              <label for="bio">Short bio</label>
+              <textarea id="bio" rows="3" placeholder="Tell neighbours what accessibility features you care about…"></textarea>
+            </div>
+            <div class="full-width">
+              <label>Preferences</label>
+              <div class="prefs">
+                <label class="pref-row" style="margin:0;">
+                  <span>Email updates for nearby accessibility reports</span>
+                  <input type="checkbox" id="prefAlerts" checked />
+                </label>
+                <label class="pref-row" style="margin:0;">
+                  <span>High-contrast map markers</span>
+                  <input type="checkbox" id="prefContrast" />
+                </label>
+                <label class="pref-row" style="margin:0;">
+                  <span>Show my first name on community notes</span>
+                  <input type="checkbox" id="prefPublic" checked />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="pill-btn" id="resetBtn" type="button">Reset</button>
+            <button class="btn-primary" type="submit">Save Changes</button>
+          </div>
+        </form>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          Profile updated successfully!
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SESSION_KEY = 'accessly_current_user';
+    const PROFILE_KEY = 'accessly_profile';
+
+    const avatarLg = document.getElementById('avatarLg');
+    const displayName = document.getElementById('displayName');
+    const displayEmail = document.getElementById('displayEmail');
+    const displayBio = document.getElementById('displayBio');
+
+    const fullName = document.getElementById('fullName');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const area = document.getElementById('area');
+    const bio = document.getElementById('bio');
+    const prefAlerts = document.getElementById('prefAlerts');
+    const prefContrast = document.getElementById('prefContrast');
+    const prefPublic = document.getElementById('prefPublic');
+    const toast = document.getElementById('toast');
+
+    let activeGrad = 'linear-gradient(135deg, #2dd4bf, #6366f1)';
+
+    function loadProfile() {
+      const user = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+
+      const data = {
+        name: saved.name || user.name || 'Guest Explorer',
+        email: saved.email || user.email || 'guest@accessly.local',
+        phone: saved.phone || '',
+        area: saved.area || 'Riverwalk District',
+        bio: saved.bio || 'Mapping kerb ramps, crossings, and step-free pathways in my neighbourhood.',
+        grad: saved.grad || activeGrad,
+        alerts: saved.alerts !== undefined ? saved.alerts : true,
+        contrast: !!saved.contrast,
+        publicName: saved.publicName !== undefined ? saved.publicName : true
+      };
+
+      fullName.value = data.name;
+      email.value = data.email;
+      phone.value = data.phone;
+      area.value = data.area;
+      bio.value = data.bio;
+      prefAlerts.checked = data.alerts;
+      prefContrast.checked = data.contrast;
+      prefPublic.checked = data.publicName;
+      activeGrad = data.grad;
+
+      syncSummary(data);
+    }
+
+    function syncSummary(data) {
+      displayName.textContent = data.name;
+      displayEmail.textContent = data.email;
+      displayBio.textContent = data.bio;
+      avatarLg.textContent = (data.name || 'G').trim().charAt(0).toUpperCase();
+      avatarLg.style.background = activeGrad;
+    }
+
+    document.querySelectorAll('.swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        activeGrad = btn.dataset.grad;
+        avatarLg.style.background = activeGrad;
+      });
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        name: fullName.value.trim(),
+        email: email.value.trim(),
+        phone: phone.value.trim(),
+        area: area.value.trim(),
+        bio: bio.value.trim(),
+        grad: activeGrad,
+        alerts: prefAlerts.checked,
+        contrast: prefContrast.checked,
+        publicName: prefPublic.checked
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: updated.name, email: updated.email }));
+      syncSummary(updated);
+      toast.classList.add('visible');
+      setTimeout(() => toast.classList.remove('visible'), 2800);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', loadProfile);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = 'login.html';
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>
