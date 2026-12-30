@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Splash Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1120;
+      --bg-mid: #111c36;
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --surface-glass: rgba(255, 255, 255, 0.06);
+      --border-glass: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #060913;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Mobile-focused frame on desktop, full screen on mobile */
+    .phone-frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 430px;
+      max-height: 932px;
+      background: radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.24), transparent 50%),
+                  linear-gradient(165deg, #0f172a 0%, #0b1120 55%, #090e1c 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 28px 44px;
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        height: min(860px, 92vh);
+        border-radius: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      }
+    }
+
+    /* Ambient floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: var(--accent-teal);
+      top: -60px;
+      left: -70px;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: var(--accent-indigo);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 18px) scale(1.1); }
+    }
+
+    /* Subtle dot grid texture */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* Top bar */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      opacity: 0;
+      animation: fadeIn 0.6s ease 0.2s forwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(8px);
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 8px var(--accent-teal);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .replay-btn {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .replay-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Center splash content */
+    .splash-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -20px;
+    }
+
+    .logo-stage {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    /* Concentric animated pulse rings */
+    .pulse-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 40px;
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      opacity: 0;
+      transform: scale(0.75);
+      animation: pulseOut 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .pulse-ring.ring-2 {
+      border-color: rgba(99, 102, 241, 0.4);
+      animation-delay: 0.85s;
+    }
+
+    .pulse-ring.ring-3 {
+      border-color: rgba(56, 189, 248, 0.3);
+      animation-delay: 1.7s;
+    }
+
+    @keyframes pulseOut {
+      0% {
+        opacity: 0.65;
+        transform: scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.65);
+      }
+    }
+
+    /* Logo icon container */
+    .logo-mark {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 52%, #6366f1 100%);
+      padding: 2px;
+      box-shadow:
+        0 20px 50px rgba(45, 212, 191, 0.25),
+        0 10px 30px rgba(99, 102, 241, 0.3);
+      opacity: 0;
+      transform: scale(0.6) translateY(18px);
+      animation: logoPop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+    }
+
+    .logo-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #131f3a 0%, #0b1120 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes logoPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* SVG stroke draw animation */
+    .logo-svg path,
+    .logo-svg circle {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawStroke 1s cubic-bezier(0.4, 0, 0.2, 1) 0.45s forwards;
+    }
+
+    .logo-svg .pin-dot {
+      stroke-dasharray: none;
+      opacity: 0;
+      transform-origin: 32px 23px;
+      animation: dotPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards;
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes dotPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.2);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Typography */
+    .brand-name {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 50%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: slideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
+
+    .brand-tagline {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      max-width: 260px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: slideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Bottom loading / CTA section */
+    .bottom-area {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 0.95s forwards;
+    }
+
+    .loader-wrap {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .loader-wrap.hidden {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+      transition: width 0.25s ease;
+    }
+
+    .status-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      min-height: 18px;
+    }
+
+    /* Ready CTA button */
+    .cta-btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 15px 24px;
+      border-radius: 16px;
+      border: none;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #06101c;
+      background: linear-gradient(95deg, var(--accent-teal) 0%, var(--accent-sky) 100%);
+      box-shadow: 0 12px 30px rgba(45, 212, 191, 0.3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn.visible {
+      display: inline-flex;
+      animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(45, 212, 191, 0.42);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .version-note {
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.55);
+      letter-spacing: 0.03em;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .pulse-ring {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame" id="splash" aria-label="Accessly Splash Screen">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <!-- Top status row -->
+    <div class="top-bar">
+      <span class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Accessibility First
+      </span>
+      <button class="replay-btn" id="replayBtn" type="button" aria-label="Replay splash animation">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        Replay
+      </button>
+    </div>
+
+    <!-- Center logo + wordmark -->
+    <section class="splash-center">
+      <div class="logo-stage">
+        <div class="pulse-ring" aria-hidden="true"></div>
+        <div class="pulse-ring ring-2" aria-hidden="true"></div>
+        <div class="pulse-ring ring-3" aria-hidden="true"></div>
+
+        <div class="logo-mark" role="img" aria-label="Accessly logo">
+          <div class="logo-mark-inner">
+            <svg class="logo-svg" width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pinGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2dd4bf" />
+                  <stop offset="55%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#818cf8" />
+                </linearGradient>
+              </defs>
+              <!-- Stylized Accessly "A" + Location Pin -->
+              <path
+                d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z"
+                stroke="url(#pinGrad)"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Inclusive pathway / stylized 'A' arms -->
+              <path
+                d="M23 36L32 19L41 36"
+                stroke="#f8fafc"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M26.2 31.5C29.8 33.4 34.2 33.4 37.8 31.5"
+                stroke="#2dd4bf"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <!-- Pin center beacon -->
+              <circle class="pin-dot" cx="32" cy="14.5" r="2.8" fill="#2dd4bf" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="brand-name">Accessly</h1>
+      <p class="brand-tagline">Explore neighbourhood accessibility feedback &amp; share what matters.</p>
+    </section>
+
+    <!-- Bottom progress & CTA -->
+    <footer class="bottom-area">
+      <div class="loader-wrap" id="loaderWrap" aria-live="polite">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="status-text" id="statusText">Starting Accessly…</span>
+      </div>
+
+      <button class="cta-btn" id="ctaBtn" type="button">
+        Get Started
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </button>
+
+      <span class="version-note">v1.0 &bull; Community Mobility Mock</span>
+    </footer>
+  </main>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const progressFill = document.getElementById('progressFill');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const loaderWrap = document.getElementById('loaderWrap');
+    const ctaBtn = document.getElementById('ctaBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    const steps = [
+      { progress: 22, text: 'Starting Accessly…', delay: 450 },
+      { progress: 54, text: 'Loading neighbourhood map…', delay: 950 },
+      { progress: 82, text: 'Syncing accessibility feedback…', delay: 1500 },
+      { progress: 100, text: 'Ready to explore', delay: 2050 }
+    ];
+
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+    }
+
+    function runLoader() {
+      clearTimers();
+      progressFill.style.width = '0%';
+      progressBar.setAttribute('aria-valuenow', '0');
+      statusText.textContent = 'Starting Accessly…';
+      loaderWrap.classList.remove('hidden');
+      ctaBtn.classList.remove('visible');
+
+      steps.forEach((step) => {
+        timers.push(
+          setTimeout(() => {
+            progressFill.style.width = step.progress + '%';
+            progressBar.setAttribute('aria-valuenow', String(step.progress));
+            statusText.textContent = step.text;
+          }, step.delay)
+        );
+      });
+
+      timers.push(
+        setTimeout(() => {
+          loaderWrap.classList.add('hidden');
+          ctaBtn.classList.add('visible');
+        }, 2450)
+      );
+    }
+
+    function replaySplash() {
+      // Restart CSS animations cleanly by cloning animated nodes
+      const center = splash.querySelector('.splash-center');
+      const topBar = splash.querySelector('.top-bar');
+      [center, topBar].forEach((el) => {
+        el.style.animation = 'none';
+        const clone = el.cloneNode(true);
+        el.parentNode.replaceChild(clone, el);
+      });
+
+      // Re-bind replay button after cloning top-bar
+      const newReplayBtn = document.getElementById('replayBtn');
+      if (newReplayBtn) {
+        newReplayBtn.addEventListener('click', replaySplash);
+      }
+
+      runLoader();
+    }
+
+    replayBtn.addEventListener('click', replaySplash);
+    ctaBtn.addEventListener('click', () => {
+      statusText.textContent = 'Ready for the next screen!';
+      ctaBtn.textContent = 'Ready!';
+      setTimeout(() => {
+        ctaBtn.innerHTML = `Get Started <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+      }, 1200);
+    });
+
+    runLoader();
+  </script>
+</body>
+</html>
