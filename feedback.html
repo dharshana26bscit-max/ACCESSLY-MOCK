@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Submit Accessibility Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.18), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 20px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .card {
+      padding: 30px 26px;
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+    }
+
+    @media (min-width: 560px) {
+      .card { padding: 34px 32px; }
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(2, 6, 23, 0.6);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: rgba(45, 212, 191, 0.6);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+    }
+
+    .geo-btn {
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.1);
+      color: var(--accent-teal);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: var(--accent-teal);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .status-option {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .status-option.active.accessible {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--success);
+    }
+
+    .status-option.active.attention {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--warning);
+    }
+
+    .status-option.active.reported {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: var(--danger);
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+    }
+
+    .star {
+      font-size: 26px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      line-height: 1;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star.filled { color: var(--warning); }
+    .star:hover { transform: scale(1.15); }
+
+    .char-count {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(95deg, var(--accent-teal), var(--accent-sky));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(45, 212, 191, 0.24);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 18px 0;
+    }
+
+    .success-state.visible { display: block; }
+    .form-wrap.hidden { display: none; }
+
+    .success-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .success-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-secondary {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="dashboard.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+      <a href="dashboard.html" class="pill-link">← Dashboard</a>
+    </header>
+
+    <main class="card">
+      <div class="form-wrap" id="formWrap">
+        <h1>Share Accessibility Feedback</h1>
+        <p class="subtitle">Help neighbours navigate safely by reporting accessible spots or barriers.</p>
+
+        <form id="feedbackForm">
+          <div class="field">
+            <label class="field-label" for="location">Location or street</label>
+            <div class="location-row">
+              <input id="location" type="text" placeholder="e.g. Oak St &amp; 4th Ave Crossing" required />
+              <button class="geo-btn" id="geoBtn" type="button">Use Location</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Category</label>
+            <div class="chip-group" id="categoryGroup">
+              <button class="chip active" type="button" data-val="Kerb Ramps">Kerb Ramps</button>
+              <button class="chip" type="button" data-val="Crossings">Crossings</button>
+              <button class="chip" type="button" data-val="Pathways">Pathways</button>
+              <button class="chip" type="button" data-val="Entrances">Entrances</button>
+              <button class="chip" type="button" data-val="Tactile Paving">Tactile Paving</button>
+              <button class="chip" type="button" data-val="Parking">Parking</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Accessibility status</label>
+            <div class="status-grid" id="statusGroup">
+              <button class="status-option accessible active" type="button" data-val="accessible">Accessible</button>
+              <button class="status-option attention" type="button" data-val="attention">Needs Attention</button>
+              <button class="status-option reported" type="button" data-val="reported">Barrier / Reported</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Ease of access rating</label>
+            <div class="stars" id="starGroup" aria-label="Star rating">
+              <button class="star filled" type="button" data-star="1" aria-label="1 star">★</button>
+              <button class="star filled" type="button" data-star="2" aria-label="2 stars">★</button>
+              <button class="star filled" type="button" data-star="3" aria-label="3 stars">★</button>
+              <button class="star filled" type="button" data-star="4" aria-label="4 stars">★</button>
+              <button class="star" type="button" data-star="5" aria-label="5 stars">★</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="notes">Details &amp; observations</label>
+            <textarea id="notes" rows="4" maxlength="320" placeholder="Describe kerb slope, width, lighting, audible signals, or any obstacles…" required></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 320</div>
+          </div>
+
+          <button class="btn-primary" type="submit">Submit Feedback</button>
+        </form>
+      </div>
+
+      <div class="success-state" id="successState">
+        <div class="success-badge">✓</div>
+        <h1>Feedback submitted!</h1>
+        <p class="subtitle">Thank you for helping make your neighbourhood more accessible. Your note is now live on your dashboard.</p>
+        <div class="success-actions">
+          <button class="btn-secondary" id="submitAnotherBtn" type="button">Submit Another</button>
+          <a class="btn-primary" href="dashboard.html">View Dashboard</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const FEEDBACK_KEY = 'accessly_feedback_items';
+    let selectedCategory = 'Kerb Ramps';
+    let selectedStatus = 'accessible';
+    let selectedRating = 4;
+
+    document.getElementById('categoryGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('#categoryGroup .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCategory = btn.dataset.val;
+    });
+
+    document.getElementById('statusGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('.status-option');
+      if (!btn) return;
+      document.querySelectorAll('#statusGroup .status-option').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedStatus = btn.dataset.val;
+    });
+
+    const stars = Array.from(document.querySelectorAll('#starGroup .star'));
+    stars.forEach((star) => {
+      star.addEventListener('click', () => {
+        selectedRating = Number(star.dataset.star);
+        stars.forEach((s, i) => s.classList.toggle('filled', i < selectedRating));
+      });
+    });
+
+    const notes = document.getElementById('notes');
+    const charCount = document.getElementById('charCount');
+    notes.addEventListener('input', () => {
+      charCount.textContent = String(notes.value.length);
+    });
+
+    document.getElementById('geoBtn').addEventListener('click', () => {
+      document.getElementById('location').value = 'Riverwalk District • 2nd Ave Crossing';
+    });
+
+    document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        title: document.getElementById('location').value.trim(),
+        category: selectedCategory,
+        status: selectedStatus,
+        rating: selectedRating,
+        note: notes.value.trim(),
+        time: 'Just now'
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+        existing.unshift(item);
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(existing));
+      } catch {
+        // Ignore storage errors
+      }
+
+      document.getElementById('formWrap').classList.add('hidden');
+      document.getElementById('successState').classList.add('visible');
+    });
+
+    document.getElementById('submitAnotherBtn').addEventListener('click', () => {
+      document.getElementById('feedbackForm').reset();
+      charCount.textContent = '0';
+      document.getElementById('formWrap').classList.remove('hidden');
+      document.getElementById('successState').classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
