@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Admin Security Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #050812;
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --accent-teal: #2dd4bf;
+      --accent-indigo: #6366f1;
+      --accent-amber: #f59e0b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --danger: #f87171;
+      --success: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(99, 102, 241, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(45, 212, 191, 0.14), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 34px 30px;
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--text-primary); }
+
+    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .subtitle { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5; }
+
+    .demo-box {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px dashed rgba(99, 102, 241, 0.45);
+      font-size: 12px;
+      color: #c7d2fe;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .demo-box code { color: #fff; font-weight: 700; }
+
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: rgba(99, 102, 241, 0.7);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13.5px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(95deg, var(--accent-indigo), var(--accent-teal));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .msg.error { display: block; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.35); color: #fecaca; }
+    .msg.success { display: block; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <span class="sec-badge">🔒 Admin Portal</span>
+      <a href="login.html" class="back-link">← User Login</a>
+    </div>
+
+    <h1>Admin Sign In</h1>
+    <p class="subtitle">Authorized moderators only. All sessions are logged and protected with 2FA verification.</p>
+
+    <div class="demo-box">
+      Mock credentials: <code>admin@accessly.org</code> &bull; Pass: <code>Accessly#2026</code> &bull; 2FA: <code>482910</code>
+    </div>
+
+    <form id="adminForm" novalidate>
+      <div class="field">
+        <label for="adminEmail">Admin email</label>
+        <input id="adminEmail" type="email" placeholder="admin@accessly.org" required />
+      </div>
+      <div class="field">
+        <label for="adminPass">Password</label>
+        <input id="adminPass" type="password" placeholder="Enter admin password" required />
+      </div>
+      <div class="field">
+        <label for="adminOtp">6-digit 2FA Security Code</label>
+        <input id="adminOtp" type="text" inputmode="numeric" maxlength="6" placeholder="482910" required />
+      </div>
+      <button class="btn-submit" id="submitBtn" type="submit">Authenticate &amp; Enter</button>
+    </form>
+
+    <div class="msg" id="msg" role="alert"></div>
+  </main>
+
+  <script>
+    let attempts = 0;
+    let locked = false;
+    const msg = document.getElementById('msg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showMsg(type, text) {
+      msg.className = `msg ${type}`;
+      msg.textContent = text;
+    }
+
+    function lockOut() {
+      locked = true;
+      submitBtn.disabled = true;
+      let secs = 30;
+      const timer = setInterval(() => {
+        showMsg('error', `Too many failed attempts. Locked for ${secs}s.`);
+        secs--;
+        if (secs < 0) {
+          clearInterval(timer);
+          locked = false;
+          attempts = 0;
+          submitBtn.disabled = false;
+          msg.className = 'msg';
+        }
+      }, 1000);
+    }
+
+    document.getElementById('adminForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (locked) return;
+
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('adminPass').value;
+      const otp = document.getElementById('adminOtp').value.trim();
+
+      if (email === 'admin@accessly.org' && pass === 'Accessly#2026' && otp === '482910') {
+        localStorage.setItem('accessly_admin_session', JSON.stringify({
+          email,
+          role: 'admin',
+          authenticatedAt: new Date().toISOString()
+        }));
+        showMsg('success', 'Admin verified! Redirecting to dashboard…');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html?role=admin';
+        }, 750);
+      } else {
+        attempts++;
+        if (attempts >= 3) {
+          lockOut();
+        } else {
+          showMsg('error', `Invalid credentials or 2FA code (${3 - attempts} attempt(s) remaining).`);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
