@@ -841,11 +841,18 @@
         submitBtn.classList.remove('loading');
         submitBtn.disabled = false;
         submitText.textContent = isSignUp ? 'Create Account' : 'Sign In';
+        localStorage.setItem('accessly_current_user', JSON.stringify({
+          name: isSignUp ? fullNameInput.value.trim() : emailVal.split('@')[0],
+          email: emailVal
+        }));
         showStatus(
           isSignUp
-            ? `Welcome to Accessly, ${fullNameInput.value.trim()}! Your account is ready.`
-            : `Signed in as ${emailVal}. Ready for the next screen!`
+            ? `Welcome to Accessly, ${fullNameInput.value.trim()}! Redirecting to dashboard…`
+            : `Signed in as ${emailVal}. Redirecting to dashboard…`
         );
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 700);
       }, 900);
     });
 

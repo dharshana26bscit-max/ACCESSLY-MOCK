@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessly — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070c18;
+      --bg-sidebar: rgba(11, 18, 34, 0.88);
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(45, 212, 191, 0.12), transparent 40%),
+        radial-gradient(circle at 92% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 24px 18px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    @media (min-width: 900px) {
+      .sidebar { display: flex; }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+      padding: 4px 8px 22px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+      padding: 1.5px;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      background: #0d1629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: rgba(45, 212, 191, 0.28);
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-indigo));
+      color: #06101c;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta {
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-email {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Area */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .main { padding: 28px 34px 40px; }
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .greeting h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+
+    .greeting p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: rgba(45, 212, 191, 0.55);
+    }
+
+    .btn-primary {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(95deg, var(--accent-teal), var(--accent-sky));
+      color: #06101c;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(45, 212, 191, 0.22);
+      transition: transform 0.16s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+
+    .kpi-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-trend {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .kpi-trend.sky { color: var(--accent-sky); }
+
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .content-grid { grid-template-columns: 1.45fr 0.85fr; }
+    }
+
+    .panel {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: var(--accent-teal);
+    }
+
+    .feedback-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feedback-item {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .feedback-item h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .feedback-item p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .feedback-meta {
+      font-size: 11.5px;
+      color: rgba(148, 163, 184, 0.72);
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.accessible {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+    }
+
+    .status-badge.attention {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warning);
+    }
+
+    .status-badge.reported {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+    }
+
+    /* Progress Bars */
+    .goal-item {
+      margin-bottom: 16px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .goal-top span:last-child {
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      padding: 26px;
+      border-radius: 24px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(2, 6, 23, 0.7);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-ghost {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div>
+      <a href="index.html" class="brand">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 6C20.954 6 12 14.954 12 26c0 14.2 20 31.5 20 31.5S52 40.2 52 26C52 14.954 43.046 6 32 6Z" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M23 36L32 19L41 36" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-title">Accessly</span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item active" type="button">Overview</button>
+        <button class="nav-item" type="button">Explore Feedback</button>
+        <button class="nav-item" type="button">Check-in Activity</button>
+        <button class="nav-item" type="button">Saved Progress</button>
+      </nav>
+    </div>
+
+    <div>
+      <div class="user-chip">
+        <div class="avatar" id="userAvatar">G</div>
+        <div class="user-meta">
+          <div class="user-name" id="userName">Guest Explorer</div>
+          <div class="user-email" id="userEmail">guest@accessly.local</div>
+        </div>
+      </div>
+      <button class="nav-item" id="logoutBtn" type="button">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="greeting">
+        <h1 id="greetingHeading">Welcome back!</h1>
+        <p>Track neighbourhood accessibility feedback and your saved progress.</p>
+      </div>
+      <div class="topbar-actions">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search places or notes…" aria-label="Search feedback" />
+        <button class="btn-primary" id="openModalBtn" type="button">+ New Check-in</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Check-ins Completed</div>
+        <div class="kpi-value" id="kpiCheckins">14</div>
+        <div class="kpi-trend">+3 this week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Notes</div>
+        <div class="kpi-value">9</div>
+        <div class="kpi-trend sky">64% verified rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Neighbourhood Score</div>
+        <div class="kpi-value">84%</div>
+        <div class="kpi-trend">+4.2% vs last month</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Streak</div>
+        <div class="kpi-value">6 days</div>
+        <div class="kpi-trend sky">Keep it up!</div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <!-- Feedback Feed -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Neighbourhood Feedback</h2>
+          <div class="filter-row" id="filterRow">
+            <button class="filter-pill active" data-filter="All" type="button">All</button>
+            <button class="filter-pill" data-filter="Kerb Ramps" type="button">Kerb Ramps</button>
+            <button class="filter-pill" data-filter="Crossings" type="button">Crossings</button>
+            <button class="filter-pill" data-filter="Pathways" type="button">Pathways</button>
+          </div>
+        </div>
+        <div class="feedback-list" id="feedbackList"></div>
+      </div>
+
+      <!-- Progress Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Weekly Progress</h2>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-top"><span>Kerb Ramp Audits</span><span>4 / 5</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span>Tactile Crossing Checks</span><span>3 / 4</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span>Pathway Width Reviews</span><span>5 / 5</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="goal-item" style="margin-bottom: 0;">
+          <div class="goal-top"><span>Community Verifications</span><span>2 / 6</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 33%;"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Check-in Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Add Accessibility Check-in</h2>
+      <form id="checkinForm">
+        <label for="placeInput">Location / Street</label>
+        <input id="placeInput" type="text" placeholder="e.g. Oak St & 4th Ave Crossing" required />
+
+        <label for="categoryInput">Category</label>
+        <select id="categoryInput">
+          <option value="Kerb Ramps">Kerb Ramps</option>
+          <option value="Crossings">Crossings</option>
+          <option value="Pathways">Pathways</option>
+        </select>
+
+        <label for="statusInput">Status</label>
+        <select id="statusInput">
+          <option value="accessible">Accessible</option>
+          <option value="attention">Needs Attention</option>
+          <option value="reported">Reported</option>
+        </select>
+
+        <label for="noteInput">Notes</label>
+        <textarea id="noteInput" rows="3" placeholder="Share a brief accessibility note…" required></textarea>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" id="closeModalBtn" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Save Check-in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SESSION_KEY = 'accessly_current_user';
+    const FEEDBACK_KEY = 'accessly_feedback_items';
+
+    const defaultItems = [
+      { title: 'Central Park North Entrance', category: 'Kerb Ramps', status: 'accessible', note: 'Smooth step-free ramp with wide turning clearance and tactile paving.', time: '2h ago' },
+      { title: 'Maple Ave Pedestrian Signal', category: 'Crossings', status: 'attention', note: 'Audible signal volume is low during peak traffic hours.', time: '5h ago' },
+      { title: 'Riverwalk Footpath (West)', category: 'Pathways', status: 'accessible', note: 'Clear 1.8m surface width with benches spaced evenly.', time: '1d ago' },
+      { title: 'Elm St Corner Kerb Drop', category: 'Kerb Ramps', status: 'reported', note: 'Cracked asphalt lip at the kerb transition needs repair.', time: '2d ago' }
+    ];
+
+    function loadUser() {
+      try {
+        const user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (user && user.name) {
+          document.getElementById('userName').textContent = user.name;
+          document.getElementById('userEmail').textContent = user.email || '';
+          document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+          document.getElementById('greetingHeading').textContent = `Welcome back, ${user.name.split(' ')[0]}!`;
+        }
+      } catch {
+        // Use guest defaults
+      }
+    }
+
+    function getItems() {
+      try {
+        return JSON.parse(localStorage.getItem(FEEDBACK_KEY) || 'null') || defaultItems;
+      } catch {
+        return defaultItems;
+      }
+    }
+
+    let activeFilter = 'All';
+    const feedbackList = document.getElementById('feedbackList');
+    const searchInput = document.getElementById('searchInput');
+
+    const statusLabels = {
+      accessible: 'Accessible',
+      attention: 'Needs Attention',
+      reported: 'Reported'
+    };
+
+    function renderItems() {
+      const items = getItems();
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const matchesFilter = activeFilter === 'All' || item.category === activeFilter;
+        const matchesQuery = !query || item.title.toLowerCase().includes(query) || item.note.toLowerCase().includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      feedbackList.innerHTML = filtered.map((item) => `
+        <article class="feedback-item">
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.note}</p>
+            <div class="feedback-meta">${item.category} &bull; ${item.time}</div>
+          </div>
+          <span class="status-badge ${item.status}">${statusLabels[item.status] || item.status}</span>
+        </article>
+      `).join('') || '<p style="color:#94a3b8;font-size:13.5px;">No feedback items match your filter.</p>';
+
+      document.getElementById('kpiCheckins').textContent = String(10 + items.length);
+    }
+
+    document.getElementById('filterRow').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderItems();
+    });
+
+    searchInput.addEventListener('input', renderItems);
+
+    const modal = document.getElementById('modalBackdrop');
+    document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('checkinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const items = getItems();
+      items.unshift({
+        title: document.getElementById('placeInput').value.trim(),
+        category: document.getElementById('categoryInput').value,
+        status: document.getElementById('statusInput').value,
+        note: document.getElementById('noteInput').value.trim(),
+        time: 'Just now'
+      });
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(items));
+      e.target.reset();
+      modal.classList.remove('open');
+      renderItems();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = 'login.html';
+    });
+
+    loadUser();
+    renderItems();
+  </script>
+</body>
+</html>
